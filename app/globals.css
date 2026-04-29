@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #faf6f1;
+  --cream-dark: #f0e9df;
+  --brown: #2c1a0e;
+  --brown-mid: #5c3d2e;
+  --brown-light: #8b6355;
+  --orange: #c8622a;
+  --orange-light: #e07a47;
+  --orange-pale: #fde8d8;
+  --green: #3d7a5c;
+  --green-pale: #d6ede3;
+  --yellow-pale: #fef3cd;
+  --red-pale: #fde8e8;
+  --border: #e0d5c8;
+  --shadow: rgba(44, 26, 14, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--brown);
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brown-light);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+@keyframes flow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200, 98, 42, 0); }
+  50%       { box-shadow: 0 0 0 6px rgba(200, 98, 42, 0.2); }
+}
+
+@keyframes progress-fill {
+  from { width: 0%; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease both;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 1.5s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 1s linear infinite;
+}
+
+.animate-slide-in {
+  animation: slide-in 0.35s ease both;
+}
+
+/* Stagger children */
+.stagger-children > * {
+  animation: fadeInUp 0.4s ease both;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.3s; }
+
+/* Progress bar */
+.progress-bar-fill {
+  animation: progress-fill 0.8s ease-out both;
+  animation-delay: 0.2s;
+}
+
+/* Card */
+.card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px var(--shadow);
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 20px rgba(44, 26, 14, 0.12);
+}
+
+/* Symptom chip */
+.symptom-chip {
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  user-select: none;
+}
+
+.symptom-chip:hover {
+  border-color: var(--orange-light);
+  background: var(--orange-pale);
+  transform: translateY(-1px);
+}
+
+.symptom-chip.selected {
+  border-color: var(--orange);
+  background: var(--orange-pale);
+  color: var(--orange);
+  font-weight: 600;
+}
+
+/* Flow node */
+.flow-node {
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.flow-node.active {
+  border-color: var(--orange);
+  background: var(--orange-pale);
+  animation: flow-pulse 1.2s ease-in-out 3;
+}
+
+/* Rule card */
+.rule-card {
+  border-left: 3px solid var(--border);
+  border-radius: 0 8px 8px 0;
+  transition: all 0.25s ease;
+}
+
+.rule-card.fired {
+  border-left-color: var(--orange);
+  background: var(--orange-pale);
+}
+
+/* Badge */
+.badge-high   { background: var(--green-pale);  color: var(--green);      }
+.badge-medium { background: var(--yellow-pale); color: #7a5c00;           }
+.badge-low    { background: var(--red-pale);    color: #a33;              }
+
+/* Button */
+.btn-primary {
+  background: var(--orange);
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.18s ease;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background: var(--orange-light);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(200, 98, 42, 0.35);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--brown-mid);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.18s ease;
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  border-color: var(--brown-light);
+  background: var(--cream-dark);
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: var(--border);
+}
+
+/* Tag */
+.tag-matched  { background: var(--green-pale);  color: var(--green);  border-radius: 20px; }
+.tag-missing  { background: var(--red-pale);    color: #a33;          border-radius: 20px; }
+.tag-neutral  { background: var(--cream-dark);  color: var(--brown-light); border-radius: 20px; }
